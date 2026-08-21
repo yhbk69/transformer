@@ -1,74 +1,21 @@
-<!---
-Copyright 2020 The HuggingFace Team. All rights reserved.
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
 
-    http://www.apache.org/licenses/LICENSE-2.0
 
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
--->
+Transformers 是面向文本、计算机视觉、音频、视频和多模态模型的先进机器学习模型定义框架，同时支持推理与训练。
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://huggingface.co/datasets/huggingface/documentation-images/raw/main/transformers-logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://huggingface.co/datasets/huggingface/documentation-images/raw/main/transformers-logo-light.svg">
-    <img alt="Hugging Face Transformers Library" src="https://huggingface.co/datasets/huggingface/documentation-images/raw/main/transformers-logo-light.svg" width="352" height="59" style="max-width: 100%;">
-  </picture>
-  <br/>
-  <br/>
-</p>
+它将模型定义集中化，使这一定义在整个生态中得到统一共识。`transformers` 是跨框架的关键枢纽：只要某个模型定义被支持，它就能与主流训练框架（Axolotl、Unsloth、DeepSpeed、FSDP、PyTorch-Lightning 等）、推理引擎（vLLM、SGLang、TGI 等）以及相关建模库（llama.cpp、mlx 等）兼容——这些工具都复用 `transformers` 中的模型定义。
 
-<p align="center">
-    <a href="https://huggingface.com/models"><img alt="Checkpoints on Hub" src="https://img.shields.io/endpoint?url=https://huggingface.co/api/shields/models&color=brightgreen"></a>
-    <a href="https://circleci.com/gh/huggingface/transformers"><img alt="Build" src="https://img.shields.io/circleci/build/github/huggingface/transformers/main"></a>
-    <a href="https://github.com/huggingface/transformers/blob/main/LICENSE"><img alt="GitHub" src="https://img.shields.io/github/license/huggingface/transformers.svg?color=blue"></a>
-    <a href="https://huggingface.co/docs/transformers/index"><img alt="Documentation" src="https://img.shields.io/website/http/huggingface.co/docs/transformers/index.svg?down_color=red&down_message=offline&up_message=online"></a>
-    <a href="https://github.com/huggingface/transformers/releases"><img alt="GitHub release" src="https://img.shields.io/github/release/huggingface/transformers.svg"></a>
-    <a href="https://github.com/huggingface/transformers/blob/main/CODE_OF_CONDUCT.md"><img alt="Contributor Covenant" src="https://img.shields.io/badge/Contributor%20Covenant-v2.0%20adopted-ff69b4.svg"></a>
-    <a href="https://zenodo.org/badge/latestdoi/155220641"><img src="https://zenodo.org/badge/155220641.svg" alt="DOI"></a>
-</p>
+我们承诺支持新的先进模型，并通过让模型定义保持简单、可定制、高效来推动其普及使用。
 
-<h4 align="center">
-    <p>
-        <b>English</b> |
-        <a href="i18n/README_zh-hans.md">简体中文</a>
-    </p>
-</h4>
+[Hugging Face Hub](https://huggingface.co/models) 上有超过 100 万个 Transformers [模型检查点](https://huggingface.co/models?library=transformers&sort=trending)可供使用。
 
-<h3 align="center">
-    <p>State-of-the-art pretrained models for inference and training</p>
-</h3>
+立即访问 [Hub](https://huggingface.co/) 查找模型，借助 Transformers 快速上手。
 
-<h3 align="center">
-    <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/transformers_as_a_model_definition.png"/>
-</h3>
+## 安装
 
-Transformers acts as the model-definition framework for state-of-the-art machine learning with text, computer
-vision, audio, video, and multimodal models, for both inference and training.
+Transformers 支持 Python 3.10+ 和 [PyTorch](https://pytorch.org/get-started/locally/) 2.5+。
 
-It centralizes the model definition so that this definition is agreed upon across the ecosystem. `transformers` is the
-pivot across frameworks: if a model definition is supported, it will be compatible with the majority of training
-frameworks (Axolotl, Unsloth, DeepSpeed, FSDP, PyTorch-Lightning, ...), inference engines (vLLM, SGLang, TGI, ...),
-and adjacent modeling libraries (llama.cpp, mlx, ...) which leverage the model definition from `transformers`.
-
-We pledge to help support new state-of-the-art models and democratize their usage by having their model definition be
-simple, customizable, and efficient.
-
-There are over 1M+ Transformers [model checkpoints](https://huggingface.co/models?library=transformers&sort=trending) on the [Hugging Face Hub](https://huggingface.co/models) you can use.
-
-Explore the [Hub](https://huggingface.co/) today to find a model and use Transformers to help you get started right away.
-
-## Installation
-
-Transformers works with Python 3.10+, and [PyTorch](https://pytorch.org/get-started/locally/) 2.5+.
-
-Create and activate a virtual environment with [venv](https://docs.python.org/3/library/venv.html) or [uv](https://docs.astral.sh/uv/), a fast Rust-based Python package and project manager.
+使用 [venv](https://docs.python.org/3/library/venv.html) 或 [uv](https://docs.astral.sh/uv/)（一个基于 Rust 的高速 Python 包和项目管理器）创建并激活虚拟环境。
 
 ```py
 # venv
@@ -79,7 +26,7 @@ uv venv .my-env
 source .my-env/bin/activate
 ```
 
-Install Transformers in your virtual environment.
+在虚拟环境中安装 Transformers。
 
 ```py
 # pip
@@ -89,7 +36,7 @@ pip install "transformers[torch]"
 uv pip install "transformers[torch]"
 ```
 
-Install Transformers from source if you want the latest changes in the library or are interested in contributing. However, the *latest* version may not be stable. Feel free to open an [issue](https://github.com/huggingface/transformers/issues) if you encounter an error.
+如果你希望使用库的最新改动，或有意参与贡献，可从源码安装 Transformers。不过*最新*版本可能不够稳定。如遇错误，欢迎提交 [issue](https://github.com/huggingface/transformers/issues)。
 
 ```shell
 git clone https://github.com/huggingface/transformers.git
@@ -102,11 +49,11 @@ pip install '.[torch]'
 uv pip install '.[torch]'
 ```
 
-## Quickstart
+## 快速开始
 
-Get started with Transformers right away with the [Pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial) API. The `Pipeline` is a high-level inference class that supports text, audio, vision, and multimodal tasks. It handles preprocessing the input and returns the appropriate output.
+通过 [Pipeline](https://huggingface.co/docs/transformers/pipeline_tutorial) API 立即上手 Transformers。`Pipeline` 是一个高层推理类，支持文本、音频、视觉和多模态任务，它会处理输入的预处理并返回相应输出。
 
-Instantiate a pipeline and specify model to use for text generation. The model is downloaded and cached so you can easily reuse it again. Finally, pass some text to prompt the model.
+实例化一个 pipeline 并指定用于文本生成的模型。模型会被下载并缓存，方便日后复用。最后传入一段文本来引导模型生成。
 
 ```py
 from transformers import pipeline
@@ -116,10 +63,10 @@ pipeline("the secret to baking a really good cake is ")
 [{'generated_text': 'the secret to baking a really good cake is 1) to use the right ingredients and 2) to follow the recipe exactly. the recipe for the cake is as follows: 1 cup of sugar, 1 cup of flour, 1 cup of milk, 1 cup of butter, 1 cup of eggs, 1 cup of chocolate chips. if you want to make 2 cakes, how much sugar do you need? To make 2 cakes, you will need 2 cups of sugar.'}]
 ```
 
-To chat with a model, the usage pattern is the same. The only difference is you need to construct a chat history (the input to `Pipeline`) between you and the system.
+与模型对话的用法相同，区别仅在于你需要构造一段你与系统之间的对话历史（即 `Pipeline` 的输入）。
 
 > [!TIP]
-> You can also chat with a model directly from the command line, as long as [`transformers serve` is running](https://huggingface.co/docs/transformers/main/en/serving).
+> 只要 [`transformers serve` 正在运行](https://huggingface.co/docs/transformers/main/en/serving)，你也可以直接在命令行与模型对话。
 > ```shell
 > transformers chat Qwen/Qwen2.5-0.5B-Instruct
 > ```
@@ -138,10 +85,10 @@ response = pipeline(chat, max_new_tokens=512)
 print(response[0]["generated_text"][-1]["content"])
 ```
 
-Expand the examples below to see how `Pipeline` works for different modalities and tasks.
+展开下方示例，查看 `Pipeline` 如何处理不同模态和任务。
 
 <details>
-<summary>Automatic speech recognition</summary>
+<summary>自动语音识别</summary>
 
 ```py
 from transformers import pipeline
@@ -154,11 +101,7 @@ pipeline("https://huggingface.co/datasets/Narsil/asr_dummy/resolve/main/mlk.flac
 </details>
 
 <details>
-<summary>Image classification</summary>
-
-<h3 align="center">
-    <a><img src="https://huggingface.co/datasets/Narsil/image_dummy/raw/main/parrots.png"></a>
-</h3>
+<summary>图像分类</summary>
 
 ```py
 from transformers import pipeline
@@ -177,11 +120,7 @@ pipeline("https://huggingface.co/datasets/Narsil/image_dummy/raw/main/parrots.pn
 </details>
 
 <details>
-<summary>Visual question answering</summary>
-
-<h3 align="center">
-    <a><img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/tasks/idefics-few-shot.jpg"></a>
-</h3>
+<summary>视觉问答</summary>
 
 ```py
 from transformers import pipeline
@@ -196,126 +135,103 @@ pipeline(
 
 </details>
 
-## Why should I use Transformers?
+## 为什么要使用 Transformers？
 
-1. Easy-to-use state-of-the-art models:
-    - High performance on natural language understanding & generation, computer vision, audio, video, and multimodal tasks.
-    - Low barrier to entry for researchers, engineers, and developers.
-    - Few user-facing abstractions with just three classes to learn.
-    - A unified API for using all our pretrained models.
+1. 易于上手的先进模型：
+    - 在自然语言理解与生成、计算机视觉、音频、视频和多模态任务上表现出色。
+    - 对研究人员、工程师和开发者门槛低。
+    - 用户侧抽象少，只需学习三个类。
+    - 提供统一 API 来使用所有预训练模型。
 
-1. Lower compute costs, smaller carbon footprint:
-    - Share trained models instead of training from scratch.
-    - Reduce compute time and production costs.
-    - Hundreds of model architectures with 1M+ pretrained checkpoints across all modalities.
+1. 更低的算力成本，更小的碳足迹：
+    - 共享已训练模型，而非从头训练。
+    - 减少计算时间和生产成本。
+    - 数百种模型架构，涵盖所有模态的 100 万+ 预训练检查点。
 
-1. Choose the right framework for every part of a model's lifetime:
-    - Train state-of-the-art models in 3 lines of code.
-    - Move a single model between PyTorch/JAX/TF2.0 frameworks at will.
-    - Pick the right framework for training, evaluation, and production.
+1. 为模型生命周期的每个阶段选择合适的框架：
+    - 用 3 行代码即可训练先进模型。
+    - 在 PyTorch/JAX/TF2.0 框架之间自由迁移同一模型。
+    - 为训练、评估和生产分别挑选合适的框架。
 
-1. Easily customize a model or an example to your needs:
-    - We provide examples for each architecture to reproduce the results published by its original authors.
-    - Model internals are exposed as consistently as possible.
-    - Model files can be used independently of the library for quick experiments.
+1. 轻松按需定制模型或示例：
+    - 我们为每种架构提供示例，以复现原作者发表的结果。
+    - 尽可能一致地暴露模型内部结构。
+    - 模型文件可独立于本库使用，便于快速实验。
 
-<a target="_blank" href="https://huggingface.co/enterprise">
-    <img alt="Hugging Face Enterprise Hub" src="https://github.com/user-attachments/assets/247fb16d-d251-4583-96c4-d3d76dda4925">
-</a><br>
+## 什么时候不应使用 Transformers？
 
-## When shouldn't I use Transformers?
+- 本库并非神经网络构建块的模块化工具箱。模型文件中的代码刻意未做额外抽象重构，以便研究人员能快速迭代各个模型，而无需深入额外的抽象/文件。
+- 训练 API 针对 Transformers 提供的 PyTorch 模型进行了优化。对于通用机器学习循环，你应该使用 [Accelerate](https://huggingface.co/docs/accelerate) 等其他库。
+- [示例脚本](https://github.com/huggingface/transformers/tree/main/examples)仅作*示例*之用。它们未必能开箱即用地适配你的具体场景，你需要据此调整代码。
 
-- This library is not a modular toolbox of building blocks for neural nets. The code in the model files is not refactored with additional abstractions on purpose, so that researchers can quickly iterate on each of the models without diving into additional abstractions/files.
-- The training API is optimized to work with PyTorch models provided by Transformers. For generic machine learning loops, you should use another library like [Accelerate](https://huggingface.co/docs/accelerate).
-- The [example scripts](https://github.com/huggingface/transformers/tree/main/examples) are only *examples*. They may not necessarily work out-of-the-box on your specific use case and you'll need to adapt the code for it to work.
+## 100 个使用 Transformers 的项目
 
-## 100 projects using Transformers
+Transformers 不仅是使用预训练模型的工具包，更是围绕它和 Hugging Face Hub 构建的项目社区。我们希望 Transformers 能助力开发者、研究人员、学生、教授、工程师以及任何其他人实现他们的梦想项目。
 
-Transformers is more than a toolkit to use pretrained models, it's a community of projects built around it and the
-Hugging Face Hub. We want Transformers to enable developers, researchers, students, professors, engineers, and anyone
-else to build their dream projects.
+为庆祝 Transformers 获得 100,000 个 star，我们通过 [awesome-transformers](./awesome-transformers.md) 页面聚焦社区，其中列出了 100 个用 Transformers 构建的精彩项目。
 
-In order to celebrate Transformers 100,000 stars, we wanted to put the spotlight on the
-community with the [awesome-transformers](./awesome-transformers.md) page which lists 100
-incredible projects built with Transformers.
+如果你拥有或使用某个你认为应入选的项目，欢迎提交 PR 加入！
 
-If you own or use a project that you believe should be part of the list, please open a PR to add it!
+## 示例模型
 
-## Example models
+你可以在模型的 [Hub 模型页面](https://huggingface.co/models)上直接测试大多数模型。
 
-You can test most of our models directly on their [Hub model pages](https://huggingface.co/models).
-
-Expand each modality below to see a few example models for various use cases.
+展开下方各模态，查看不同用例的若干示例模型。
 
 <details>
-<summary>Audio</summary>
+<summary>音频</summary>
 
-- Audio classification with [CLAP](https://huggingface.co/laion/clap-htsat-fused)
-- Automatic speech recognition with [Parakeet](https://huggingface.co/nvidia/parakeet-ctc-1.1b#transcribing-using-transformers-%F0%9F%A4%97), [Whisper](https://huggingface.co/openai/whisper-large-v3-turbo), [GLM-ASR](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) and [Moonshine-Streaming](https://huggingface.co/UsefulSensors/moonshine-streaming-medium)
-- Keyword spotting with [Wav2Vec2](https://huggingface.co/superb/wav2vec2-base-superb-ks)
-- Speech to speech generation with [Moshi](https://huggingface.co/kyutai/moshiko-pytorch-bf16)
-- Text to audio with [MusicGen](https://huggingface.co/facebook/musicgen-large)
-- Text to speech with [CSM](https://huggingface.co/sesame/csm-1b)
+- 使用 [CLAP](https://huggingface.co/laion/clap-htsat-fused) 进行音频分类
+- 使用 [Parakeet](https://huggingface.co/nvidia/parakeet-ctc-1.1b#transcribing-using-transformers-%F0%9F%A4%97)、[Whisper](https://huggingface.co/openai/whisper-large-v3-turbo)、[GLM-ASR](https://huggingface.co/zai-org/GLM-ASR-Nano-2512) 和 [Moonshine-Streaming](https://huggingface.co/UsefulSensors/moonshine-streaming-medium) 进行自动语音识别
+- 使用 [Wav2Vec2](https://huggingface.co/superb/wav2vec2-base-superb-ks) 进行关键词检测
+- 使用 [Moshi](https://huggingface.co/kyutai/moshiko-pytorch-bf16) 进行语音到语音生成
+- 使用 [MusicGen](https://huggingface.co/facebook/musicgen-large) 进行文本到音频
+- 使用 [CSM](https://huggingface.co/sesame/csm-1b) 进行文本到语音
 
 </details>
 
 <details>
-<summary>Computer vision</summary>
+<summary>计算机视觉</summary>
 
-- Automatic mask generation with [SAM](https://huggingface.co/facebook/sam-vit-base)
-- Depth estimation with [DepthPro](https://huggingface.co/apple/DepthPro-hf)
-- Image classification with [DINO v2](https://huggingface.co/facebook/dinov2-base)
-- Keypoint detection with [SuperPoint](https://huggingface.co/magic-leap-community/superpoint)
-- Keypoint matching with [SuperGlue](https://huggingface.co/magic-leap-community/superglue_outdoor)
-- Object detection with [RT-DETRv2](https://huggingface.co/PekingU/rtdetr_v2_r50vd)
-- Pose Estimation with [VitPose](https://huggingface.co/usyd-community/vitpose-base-simple)
-- Universal segmentation with [OneFormer](https://huggingface.co/shi-labs/oneformer_ade20k_swin_large)
-- Video classification with [VideoMAE](https://huggingface.co/MCG-NJU/videomae-large)
+- 使用 [SAM](https://huggingface.co/facebook/sam-vit-base) 自动生成掩码
+- 使用 [DepthPro](https://huggingface.co/apple/DepthPro-hf) 进行深度估计
+- 使用 [DINO v2](https://huggingface.co/facebook/dinov2-base) 进行图像分类
+- 使用 [SuperPoint](https://huggingface.co/magic-leap-community/superpoint) 进行关键点检测
+- 使用 [SuperGlue](https://huggingface.co/magic-leap-community/superglue_outdoor) 进行关键点匹配
+- 使用 [RT-DETRv2](https://huggingface.co/PekingU/rtdetr_v2_r50vd) 进行目标检测
+- 使用 [VitPose](https://huggingface.co/usyd-community/vitpose-base-simple) 进行姿态估计
+- 使用 [OneFormer](https://huggingface.co/shi-labs/oneformer_ade20k_swin_large) 进行通用分割
+- 使用 [VideoMAE](https://huggingface.co/MCG-NJU/videomae-large) 进行视频分类
 
 </details>
 
 <details>
-<summary>Multimodal</summary>
+<summary>多模态</summary>
 
-- Audio or text to text with [Voxtral](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507), [Audio Flamingo](https://huggingface.co/nvidia/audio-flamingo-3-hf)
-- Document question answering with [LayoutLMv3](https://huggingface.co/microsoft/layoutlmv3-base)
-- Image or text to text with [Qwen-VL](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct)
-- Image captioning [BLIP-2](https://huggingface.co/Salesforce/blip2-opt-2.7b)
-- OCR-based document understanding with [GOT-OCR2](https://huggingface.co/stepfun-ai/GOT-OCR-2.0-hf)
-- Table question answering with [TAPAS](https://huggingface.co/google/tapas-base)
-- Unified multimodal understanding and generation with [Emu3](https://huggingface.co/BAAI/Emu3-Gen)
-- Vision to text with [Llava-OneVision](https://huggingface.co/llava-hf/llava-onevision-qwen2-0.5b-ov-hf)
-- Visual question answering with [Llava](https://huggingface.co/llava-hf/llava-1.5-7b-hf)
-- Visual referring expression segmentation with [Kosmos-2](https://huggingface.co/microsoft/kosmos-2-patch14-224)
+- 使用 [Voxtral](https://huggingface.co/mistralai/Voxtral-Mini-3B-2507)、[Audio Flamingo](https://huggingface.co/nvidia/audio-flamingo-3-hf) 进行音频或文本到文本
+- 使用 [LayoutLMv3](https://huggingface.co/microsoft/layoutlmv3-base) 进行文档问答
+- 使用 [Qwen-VL](https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct) 进行图像或文本到文本
+- 使用 [BLIP-2](https://huggingface.co/Salesforce/blip2-opt-2.7b) 进行图像描述
+- 使用 [GOT-OCR2](https://huggingface.co/stepfun-ai/GOT-OCR-2.0-hf) 进行基于 OCR 的文档理解
+- 使用 [TAPAS](https://huggingface.co/google/tapas-base) 进行表格问答
+- 使用 [Emu3](https://huggingface.co/BAAI/Emu3-Gen) 进行统一多模态理解与生成
+- 使用 [Llava-OneVision](https://huggingface.co/llava-hf/llava-onevision-qwen2-0.5b-ov-hf) 进行视觉到文本
+- 使用 [Llava](https://huggingface.co/llava-hf/llava-1.5-7b-hf) 进行视觉问答
+- 使用 [Kosmos-2](https://huggingface.co/microsoft/kosmos-2-patch14-224) 进行视觉指代表达式分割
 
 </details>
 
 <details>
 <summary>NLP</summary>
 
-- Masked word completion with [ModernBERT](https://huggingface.co/answerdotai/ModernBERT-base)
-- Named entity recognition with [Gemma](https://huggingface.co/google/gemma-2-2b)
-- Question answering with [Mixtral](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1)
-- Summarization with [BART](https://huggingface.co/facebook/bart-large-cnn)
-- Translation with [T5](https://huggingface.co/google-t5/t5-base)
-- Text generation with [Llama](https://huggingface.co/meta-llama/Llama-3.2-1B)
-- Text classification with [Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B)
+- 使用 [ModernBERT](https://huggingface.co/answerdotai/ModernBERT-base) 进行掩码词补全
+- 使用 [Gemma](https://huggingface.co/google/gemma-2-2b) 进行命名实体识别
+- 使用 [Mixtral](https://huggingface.co/mistralai/Mixtral-8x7B-v0.1) 进行问答
+- 使用 [BART](https://huggingface.co/facebook/bart-large-cnn) 进行摘要
+- 使用 [T5](https://huggingface.co/google-t5/t5-base) 进行翻译
+- 使用 [Llama](https://huggingface.co/meta-llama/Llama-3.2-1B) 进行文本生成
+- 使用 [Qwen](https://huggingface.co/Qwen/Qwen2.5-0.5B) 进行文本分类
 
 </details>
 
-## Citation
 
-We now have a [paper](https://aclanthology.org/2020.emnlp-demos.6/) you can cite for the 🤗 Transformers library:
-```bibtex
-@inproceedings{wolf-etal-2020-transformers,
-    title = "Transformers: State-of-the-Art Natural Language Processing",
-    author = "Thomas Wolf and Lysandre Debut and Victor Sanh and Julien Chaumond and Clement Delangue and Anthony Moi and Pierric Cistac and Tim Rault and Rémi Louf and Morgan Funtowicz and Joe Davison and Sam Shleifer and Patrick von Platen and Clara Ma and Yacine Jernite and Julien Plu and Canwen Xu and Teven Le Scao and Sylvain Gugger and Mariama Drame and Quentin Lhoest and Alexander M. Rush",
-    booktitle = "Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations",
-    month = oct,
-    year = "2020",
-    address = "Online",
-    publisher = "Association for Computational Linguistics",
-    url = "https://aclanthology.org/2020.emnlp-demos.6/",
-    pages = "38--45"
-}
-```
